@@ -35,15 +35,15 @@ if(C.googleTag||C.metaPixel){
 
 /* questions */
 const Q=[
- {id:'statut',t:'Le logement à équiper est…',o:[['occupant','Ma résidence principale'],['secondaire','Ma résidence secondaire'],['bailleur','Un logement que je mets en location'],['locataire','Un logement dont je suis locataire']]},
- {id:'logement',t:'Quel est le type de logement ?',tuiles:1,o:[['maison','Une maison'],['appartement','Un appartement'],['pro','Un local professionnel']]},
- {id:'age',t:'De quand date la construction ?',o:[['15+','Plus de 15 ans'],['2-15','Entre 2 et 15 ans'],['-2','Moins de 2 ans']]},
- {id:'surface',t:'Quelle surface faut-il chauffer ?',h:'Une estimation suffit. La surface compte dans le calcul de la prime.',o:[['-70','Moins de 70 m²'],['70-100','De 70 à 100 m²'],['100-150','De 100 à 150 m²'],['150+','Plus de 150 m²']]},
- {id:'energie',t:'Quel est votre chauffage actuel ?',tuiles:1,o:[['fioul','Chaudière au fioul'],['gaz','Chaudière au gaz'],['charbon','Chaudière au charbon'],['bois','Bois ou granulés'],['elec','Électrique'],['pac','Pompe à chaleur']]},
- {id:'emetteur',t:'Comment la chaleur est-elle diffusée ?',h:'La pompe à chaleur air-eau se branche sur votre circuit d’eau chaude existant.',o:[['radiateurs','Des radiateurs à eau'],['plancher','Un plancher chauffant à eau'],['convecteurs','Des convecteurs électriques'],['nsp','Je ne sais pas']]},
- {id:'lieu',t:'Où se trouve le logement ?',h:'Les plafonds de revenus changent entre l’Île-de-France et les autres régions.',k:'lieu'},
- {id:'revenu',t:'Quels sont vos revenus ?',h:'Revenu fiscal de référence : la ligne figure en première page de votre avis d’impôt.',k:'revenu'},
- {id:'delai',t:'Quand souhaitez-vous faire les travaux ?',o:[['panne','Tout de suite, je suis en panne'],['3m','Dans les 3 mois'],['6m','Dans les 6 mois'],['info','Je me renseigne']]}
+ {id:'statut',t:'Vous êtes…',o:[['occupant','Propriétaire, et j’y habite'],['secondaire','Propriétaire d’une résidence secondaire'],['bailleur','Propriétaire, je mets en location'],['locataire','Locataire']]},
+ {id:'logement',t:'Quel logement voulez-vous chauffer ?',tuiles:1,o:[['maison','Une maison'],['appartement','Un appartement'],['pro','Un local professionnel']]},
+ {id:'age',t:'Quel âge a la construction ?',o:[['15+','Plus de 15 ans'],['2-15','Entre 2 et 15 ans'],['-2','Moins de 2 ans']]},
+ {id:'surface',t:'Quelle surface chauffez-vous ?',h:'À peu près, cela suffit. La surface compte dans le calcul de la prime.',o:[['-70','Moins de 70 m²'],['70-100','De 70 à 100 m²'],['100-150','De 100 à 150 m²'],['150+','Plus de 150 m²']]},
+ {id:'energie',t:'Avec quoi vous chauffez-vous aujourd’hui ?',tuiles:1,o:[['fioul','Chaudière au fioul'],['gaz','Chaudière au gaz'],['charbon','Chaudière au charbon'],['bois','Bois ou granulés'],['elec','Électrique'],['pac','Pompe à chaleur']]},
+ {id:'emetteur',t:'Qu’est-ce qui chauffe vos pièces ?',h:'Les radiateurs à eau sont reliés à la chaudière par des tuyaux. La pompe à chaleur se branche sur ce même circuit.',o:[['radiateurs','Des radiateurs à eau'],['plancher','Un plancher chauffant à eau'],['convecteurs','Des convecteurs électriques'],['nsp','Je ne sais pas']]},
+ {id:'lieu',t:'Où se trouve le logement ?',h:'Les plafonds de revenus ne sont pas les mêmes en Île-de-France et dans les autres régions.',k:'lieu'},
+ {id:'revenu',t:'Quel est le revenu fiscal du foyer ?',h:'C’est le « revenu fiscal de référence », en première page de votre avis d’impôt. Il fixe le niveau de la prime. Votre réponse reste sur cet écran tant que vous ne demandez pas à être rappelé.',k:'revenu'},
+ {id:'delai',t:'Quand aimeriez-vous faire les travaux ?',o:[['panne','Dès que possible, je suis en panne'],['3m','Dans les 3 mois'],['6m','Dans les 6 mois'],['info','Je me renseigne, rien ne presse']]}
 ];
 const PIC={maison:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 15 16 5l12 10M7 13v14h18V13M13 27v-8h6v8"/></svg>',appartement:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 28V4h18v24M4 28h24M12 10h2m4 0h2m-8 6h2m4 0h2M14 28v-6h4v6"/></svg>',pro:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 28V12h24v16M4 12l3-7h18l3 7M10 28v-9h6v9m4-9h4v4h-4z"/></svg>',fioul:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 4c5 6 8 10 8 15a8 8 0 0 1-16 0c0-5 3-9 8-15Z"/></svg>',gaz:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 28c-5 0-8-3-8-8 0-6 6-8 6-16 6 3 10 9 10 16 0 5-3 8-8 8Zm0 0c-2 0-3-2-3-4 0-3 3-4 3-7 2 2 3 4 3 7 0 2-1 4-3 4Z"/></svg>',charbon:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 25 3-9 6-3 4 5 6-2 4 9Zm9-12 3-6 6 1 1 8"/></svg>',bois:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 11h14v14H9zM12 11V7h8v4M13 25v3m6-3v3m-6-11h6"/></svg>',elec:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 4 8 18h7l-1 10 10-14h-7Z"/></svg>',pac:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8h24v17H4zM8 25v3m16-3v3M23 12v3"/><circle cx="13" cy="16.500" r="5"/><path d="M13 11.500v10m-5-5h10"/></svg>'};
 const LAB={};Q.forEach(q=>q.o&&q.o.forEach(([v,l])=>LAB[q.id+v]=l));
@@ -84,7 +84,7 @@ if(box){
   if(q.k==='lieu')lieu(f);
   if(q.k==='revenu')revenu(f);
   const n=document.createElement('div');n.className='nav';
-  n.innerHTML=(cur?'<button type="button" class="back">Question précédente</button>':'<p>Résultat immédiat, sans donner votre numéro.</p>');
+  n.innerHTML=(cur?'<button type="button" class="back">Question précédente</button>':'<p>Le résultat s’affiche sans donner votre numéro.</p>');
   if(cur)$('.back',n).onclick=()=>go(cur-1);
   if(q.k==='lieu'||(q.o&&A[q.id]&&!still)){const s=document.createElement('button');s.type='button';s.className='btn';s.textContent='Continuer';n.append(s);s.onclick=()=>q.k==='lieu'?f.dispatchEvent(new Event('valider')):next()}
   f.append(n);b.append(f);if(!still)focusTop(b);first=false;
@@ -131,7 +131,7 @@ if(box){
   d.innerHTML=`<div class="verdict ${R.niveau==='oui'?'':R.niveau==='etude'?'mid':'no'}"><h2>${nb(R.titre)}</h2><p>${nb(R.texte)}</p></div>
   <ul class="aids">${R.aides.map(a=>`<li>${ico[a[0]]}<span><b>${nb(a[1])}</b>${nb(a[2])}</span></li>`).join('')}</ul>
   ${R.niveau==='non'?`<p class="help">Conseil neutre et gratuit sur vos travaux : <a href="https://france-renov.gouv.fr/servicepublic" target="_blank" rel="noopener">france-renov.gouv.fr</a>, le service public de la rénovation de l’habitat.</p>`:''}
-  <form novalidate><p class="qt">${R.niveau==='non'?'Parlons-en quand même':'Faites vérifier ce résultat'}</p><p class="help">Vous partez avec une étude et un devis gratuits, sans engagement.</p>
+  <form novalidate><p class="qt">${R.niveau==='non'?'Parlons-en quand même':'Faites vérifier ce résultat'}</p><p class="help">Nous reprenons vos réponses avec vous au téléphone, puis nous fixons une visite si le projet tient la route. L’étude et le devis sont gratuits.</p>
   <div class="two"><label class="field"><span>Prénom</span><input name="prenom" autocomplete="given-name" required></label><label class="field"><span>Nom</span><input name="nom" autocomplete="family-name" required></label></div>
   <label class="field"><span>Téléphone</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required></label>
   <label class="field"><span>Quand vous rappeler ?</span><select name="creneau"><option>Dès que possible</option><option>Le matin</option><option>Entre midi et 14 h</option><option>L’après-midi</option><option>Après 18 h</option></select></label>
