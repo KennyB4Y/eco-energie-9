@@ -140,8 +140,9 @@ table{width:100%;border-collapse:collapse}
 .end{background:var(--navy);color:#fff;border-radius:28px;padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:center}
 .end .lead{color:#fff}.end .row{display:grid;gap:12px}
 .gov{padding-block:44px}
-.official{border:2px solid #000;background:#fff;color:#000;padding:18px 24px;font-size:16px;line-height:1.5;max-width:640px;margin-inline:auto;text-align:center}
-.official a{font-weight:600;color:#000}
+.official{display:block;width:100%;max-width:700px;margin-inline:auto;color:#000;text-decoration:none}
+.official img{width:100%;height:auto}.official span{display:none}
+.official b{white-space:nowrap}
 footer{background:var(--navy);color:#fff;padding:64px 0 56px;font-size:16px}
 footer .wrap{display:grid;grid-template-columns:5fr 3fr 3fr;gap:40px}
 footer .brand{color:#fff;margin-bottom:16px}footer h3{font-size:17px}
@@ -192,6 +193,7 @@ footer ul{display:grid;gap:10px;margin-top:14px}footer a{text-decoration:none}fo
 footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}
 .solo{display:block}.side{display:none}.solo main{padding:0 20px 40px}.mob{display:flex;align-items:center;justify-content:space-between;height:68px;margin-bottom:14px}.solo .tunnel{margin:22px auto 32px}}
 @media (max-width:640px){
+.official span{display:block;margin-top:10px;font-size:16px;line-height:1.5}.gov{padding-inline:12px}
 body{font-size:16px}
 .bar .wrap{height:66px;gap:12px}.brand{font-size:20px}.brand img{height:32px}.bar .btn{display:none}.bar .tel{font-size:16px}
 .hero .wrap{padding-block:26px 28px}.hero .lead{margin-top:12px}.hero .checks{display:none}
