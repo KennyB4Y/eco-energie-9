@@ -28,19 +28,20 @@ window.EE9={
     const aides=[];let niveau,titre,texte;
     if(loc){niveau='non';titre='Votre propriétaire doit faire la demande';texte='Les travaux de chauffage et les aides reposent sur le propriétaire du logement. Transmettez-lui ce test : il prend une minute.'}
     else if(neuf){niveau='non';titre='Logement trop récent pour la prime';texte='La prime CEE demande un logement de plus de 2 ans. Vous pouvez installer une pompe à chaleur, mais sans cette aide.'}
+    else if(a.statut==='secondaire'){niveau='etude';titre='Projet possible, sans prime renforcée';texte='La prime Coup de pouce Chauffage vise les résidences principales. Pour une résidence secondaire, d’autres aides restent à étudier selon le projet.'}
     else if(a.energie==='pac'){niveau='non';titre='Pas de prime renforcée pour vous';texte='La prime renforcée finance le remplacement d’une chaudière. Pour une pompe à chaleur à remplacer, demandez un avis technique.'}
     else if(fossile&&eau&&maison&&a.statut==='occupant'){niveau='oui';titre='Bonne nouvelle, vous semblez éligible';texte='Vous remplacez une chaudière '+({fioul:'au fioul',gaz:'au gaz',charbon:'au charbon'})[a.energie]+' dans votre maison : c’est le cas prévu par la prime CEE Coup de pouce Chauffage.'}
     else{niveau='etude';titre='Votre projet mérite une étude';
       const r=[];if(!fossile)r.push('la prime renforcée vise le remplacement d’une chaudière au fioul, au gaz ou au charbon');if(a.emetteur==='convecteurs')r.push('des convecteurs électriques demandent de créer un circuit d’eau');if(a.emetteur==='nsp')r.push('il faut vérifier vos émetteurs de chaleur');if(!maison&&!pro)r.push('en appartement, il faut une chaudière individuelle et une place pour l’unité extérieure');if(pro)r.push('un local professionnel relève d’autres règles');if(a.statut==='bailleur')r.push('le logement loué doit être la résidence principale de l’occupant');
       texte='À vérifier avec vous : '+r.join(' ; ')+'.'}
-    const cee=niveau==='oui'?'ok':niveau==='etude'&&!pro?'q':'no';
+    const cee=niveau==='oui'?'ok':niveau==='etude'&&!pro&&a.statut!=='secondaire'?'q':'no';
     aides.push([cee,'Prime CEE Coup de pouce Chauffage',cee==='no'?'Non accessible dans votre situation.':(fossile?bonus+' ':'Le montant renforcé n’est pas acquis. ')+'Le montant exact figure dans l’offre de prime, à accepter avant de signer le devis.']);
     if(!loc)aides.push([neuf?'no':pro?'q':'ok','TVA à 5,5 %',neuf?'Réservée aux logements de plus de 2 ans.':pro?'Réservée aux logements.':'Au lieu de 20 %, sur la pompe à chaleur et sa pose, dans un logement de plus de 2 ans.']);
-    if(!loc&&!neuf&&!pro)aides.push(['q','Éco-prêt à taux zéro','Jusqu’à 15 000 €, sans condition de revenus, pour une résidence principale. La banque décide.']);
+    if(!loc&&!neuf&&!pro&&a.statut!=='secondaire')aides.push(['q','Éco-prêt à taux zéro','Jusqu’à 15 000 €, sans condition de revenus, pour une résidence principale. La banque décide.']);
     if(!loc&&!neuf)aides.push(['no','MaPrimeRénov’ pour une pompe à chaleur seule','Les nouveaux dossiers ne sont plus acceptés. Déjà un dossier en cours ? Dites-le-nous, cela change la prime.']);
     const vite=['panne','3m'].includes(a.delai);
     const score=niveau==='oui'?(vite?'A':'B'):niveau==='etude'?(vite?'B':'C'):'D';
-    const offre=a.ecs==='thermo'?'Pompe à chaleur seule à étudier':'Pompe à chaleur avec ballon';
+    const offre='Pompe à chaleur avec ballon';
     return{niveau,titre,texte,aides,score,offre};
   }
 };

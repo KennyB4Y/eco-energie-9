@@ -35,16 +35,17 @@ if(C.googleTag||C.metaPixel){
 
 /* questions */
 const Q=[
- {id:'statut',t:'Vous êtes…',o:[['occupant','Propriétaire, et j’y habite'],['bailleur','Propriétaire bailleur'],['locataire','Locataire']]},
- {id:'logement',t:'Quel logement voulez-vous chauffer ?',o:[['maison','Une maison'],['appartement','Un appartement'],['pro','Un local professionnel']]},
+ {id:'statut',t:'Le logement à équiper est…',o:[['occupant','Ma résidence principale'],['secondaire','Ma résidence secondaire'],['bailleur','Un logement que je mets en location'],['locataire','Un logement dont je suis locataire']]},
+ {id:'logement',t:'Quel est le type de logement ?',tuiles:1,o:[['maison','Une maison'],['appartement','Un appartement'],['pro','Un local professionnel']]},
  {id:'age',t:'De quand date la construction ?',o:[['15+','Plus de 15 ans'],['2-15','Entre 2 et 15 ans'],['-2','Moins de 2 ans']]},
- {id:'energie',t:'Avec quoi vous chauffez-vous aujourd’hui ?',o:[['fioul','Chaudière au fioul'],['gaz','Chaudière au gaz'],['charbon','Chaudière au charbon'],['bois','Chaudière ou poêle à bois'],['elec','Chauffage électrique'],['pac','J’ai déjà une pompe à chaleur']]},
- {id:'emetteur',t:'La chaleur arrive par…',h:'La pompe à chaleur air-eau se branche sur votre circuit d’eau chaude existant.',o:[['radiateurs','Des radiateurs à eau'],['plancher','Un plancher chauffant à eau'],['convecteurs','Des convecteurs électriques'],['nsp','Je ne sais pas']]},
- {id:'ecs',t:'Et l’eau chaude sanitaire ?',o:[['chaudiere','La chaudière s’en occupe'],['ballon','J’ai un ballon électrique'],['thermo','J’ai un ballon thermodynamique'],['nsp','Je ne sais pas']]},
+ {id:'surface',t:'Quelle surface faut-il chauffer ?',h:'Une estimation suffit. La surface compte dans le calcul de la prime.',o:[['-70','Moins de 70 m²'],['70-100','De 70 à 100 m²'],['100-150','De 100 à 150 m²'],['150+','Plus de 150 m²']]},
+ {id:'energie',t:'Quel est votre chauffage actuel ?',tuiles:1,o:[['fioul','Chaudière au fioul'],['gaz','Chaudière au gaz'],['charbon','Chaudière au charbon'],['bois','Bois ou granulés'],['elec','Électrique'],['pac','Pompe à chaleur']]},
+ {id:'emetteur',t:'Comment la chaleur est-elle diffusée ?',h:'La pompe à chaleur air-eau se branche sur votre circuit d’eau chaude existant.',o:[['radiateurs','Des radiateurs à eau'],['plancher','Un plancher chauffant à eau'],['convecteurs','Des convecteurs électriques'],['nsp','Je ne sais pas']]},
  {id:'lieu',t:'Où se trouve le logement ?',h:'Les plafonds de revenus changent entre l’Île-de-France et les autres régions.',k:'lieu'},
- {id:'revenu',t:'Votre foyer fiscal',h:'Revenu fiscal de référence : la ligne figure en première page de votre avis d’impôt.',k:'revenu'},
- {id:'delai',t:'Quand voulez-vous changer ?',o:[['panne','Tout de suite, je suis en panne'],['3m','Dans les 3 mois'],['6m','Dans les 6 mois'],['info','Je me renseigne']]}
+ {id:'revenu',t:'Quels sont vos revenus ?',h:'Revenu fiscal de référence : la ligne figure en première page de votre avis d’impôt.',k:'revenu'},
+ {id:'delai',t:'Quand souhaitez-vous faire les travaux ?',o:[['panne','Tout de suite, je suis en panne'],['3m','Dans les 3 mois'],['6m','Dans les 6 mois'],['info','Je me renseigne']]}
 ];
+const PIC={maison:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 15 16 5l12 10M7 13v14h18V13M13 27v-8h6v8"/></svg>',appartement:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 28V4h18v24M4 28h24M12 10h2m4 0h2m-8 6h2m4 0h2M14 28v-6h4v6"/></svg>',pro:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 28V12h24v16M4 12l3-7h18l3 7M10 28v-9h6v9m4-9h4v4h-4z"/></svg>',fioul:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 4c5 6 8 10 8 15a8 8 0 0 1-16 0c0-5 3-9 8-15Z"/></svg>',gaz:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 28c-5 0-8-3-8-8 0-6 6-8 6-16 6 3 10 9 10 16 0 5-3 8-8 8Zm0 0c-2 0-3-2-3-4 0-3 3-4 3-7 2 2 3 4 3 7 0 2-1 4-3 4Z"/></svg>',charbon:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 25 3-9 6-3 4 5 6-2 4 9Zm9-12 3-6 6 1 1 8"/></svg>',bois:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 11h14v14H9zM12 11V7h8v4M13 25v3m6-3v3m-6-11h6"/></svg>',elec:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 4 8 18h7l-1 10 10-14h-7Z"/></svg>',pac:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8h24v17H4zM8 25v3m16-3v3M23 12v3"/><circle cx="13" cy="16.500" r="5"/><path d="M13 11.500v10m-5-5h10"/></svg>'};
 const LAB={};Q.forEach(q=>q.o&&q.o.forEach(([v,l])=>LAB[q.id+v]=l));
 
 /* réponses déjà connues : lien de pub (?energie=fioul&cp=93160…) ou visite précédente */
@@ -67,9 +68,9 @@ if(box){
  const pick=(id,v)=>{A[id]=v;if(!started){started=true;track('debut_test')}draw(true);setTimeout(next,190)};
 
  function shell(){
-  const n=Math.min(cur,Q.length),t=9+Math.round(n/Q.length*10);
-  box.innerHTML=`<div class="thermo"><span class="thermo-t" aria-hidden="true">${t}°</span><span class="thermo-b" role="progressbar" aria-label="Avancement du test" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${n}"><i style="transform:scaleX(${Math.max(.05,(n-(first?0:1))/Q.length)})"></i></span><span class="thermo-n">${n<Q.length?`${n+1} sur ${Q.length}`:'Résultat'}</span></div><div class="body" style="display:contents"></div>`;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$('.thermo-b i',box);if(i)i.style.transform=`scaleX(${Math.max(.05,n/Q.length)})`}));
+  const n=Math.min(cur,Q.length);
+  box.innerHTML=`<div class="prog"><span class="prog-n">${n<Q.length?`Question ${n+1} sur ${Q.length}`:'Votre résultat'}</span><span class="prog-b" role="progressbar" aria-label="Avancement du test" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${n}"><i style="transform:scaleX(${Math.max(.05,(n-(first?0:1))/Q.length)})"></i></span></div><div class="body" style="display:contents"></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$('.prog-b i',box);if(i)i.style.transform=`scaleX(${Math.max(.05,n/Q.length)})`}));
   return $('.body',box);
  }
  function draw(still){
@@ -78,8 +79,8 @@ if(box){
   const q=Q[cur];
   const f=document.createElement('fieldset');f.className='q'+(still||first?'':' in');
   f.innerHTML=`<legend tabindex="-1">${nb(q.t)}</legend>${q.h?`<p class="help">${nb(q.h)}</p>`:'<p class="help" hidden></p>'}`;
-  if(q.o){const o=document.createElement('div');o.className='opts';
-   q.o.forEach(([v,l])=>{const x=document.createElement('button');x.type='button';x.className='opt';x.setAttribute('aria-pressed',A[q.id]===v);x.textContent=l;x.onclick=()=>pick(q.id,v);o.append(x)});f.append(o)}
+  if(q.o){const o=document.createElement('div');o.className='opts'+(q.tuiles?' tiles':'');
+   q.o.forEach(([v,l])=>{const x=document.createElement('button');x.type='button';x.className='opt';x.setAttribute('aria-pressed',A[q.id]===v);x.innerHTML=(q.tuiles?PIC[v]||'':'')+`<span>${l}</span>`;x.onclick=()=>pick(q.id,v);o.append(x)});f.append(o)}
   if(q.k==='lieu')lieu(f);
   if(q.k==='revenu')revenu(f);
   const n=document.createElement('div');n.className='nav';
@@ -120,9 +121,9 @@ if(box){
   ren();
  }
 
- const ico={ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0B7F48"/><path d="m6.5 12.5 3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6"/></svg>',
-  q:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F2711C"/><path d="M12 6v7.5M12 16v2.4" stroke="#0A2E38" stroke-width="2.6"/></svg>',
-  no:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#5C747B"/><path d="m8 8 8 8m0-8-8 8" stroke="#fff" stroke-width="2.6"/></svg>'};
+ const ico={ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0F7A55"/><path d="m6.5 12.5 3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6"/></svg>',
+  q:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F0A23B"/><path d="M12 6v7.5M12 16v2.4" stroke="#3B2100" stroke-width="2.6"/></svg>',
+  no:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#6B7A94"/><path d="m8 8 8 8m0-8-8 8" stroke="#fff" stroke-width="2.6"/></svg>'};
 
  function result(b){
   const R=C.evaluer(A);A.score=R.score;save();track('resultat',{niveau:R.niveau});
@@ -148,7 +149,7 @@ if(box){
    if(!f.ok.checked){er.textContent='Cochez la case pour que nous puissions vous rappeler.';f.ok.focus();return}
    const lead={prenom:f.prenom.value.trim(),nom:f.nom.value.trim(),tel,creneau:f.creneau.value,resultat:R.titre,score:R.score,offre:R.offre,canal:canal(),provenance:src,page:location.pathname,date:new Date().toISOString(),consentement:'Je demande à être rappelé par Éco Énergie 9 pour mon projet de pompe à chaleur.',reponses:Object.assign({},A)};
    const L=k=>LAB[k+A[k]]||'';
-   const msg=[`Bonjour Éco Énergie 9, je viens de faire le test sur votre site.`,``,`Résultat : ${R.titre}`,`Nom : ${lead.prenom} ${lead.nom}`,`Téléphone : ${tel.replace(/(\d\d)(?=\d)/g,'$1 ')}`,`Me rappeler : ${lead.creneau.toLowerCase()}`,``,`Statut : ${L('statut')}`,`Logement : ${L('logement')}, ${L('age').toLowerCase()}`,`Chauffage : ${L('energie')}`,`Émetteurs : ${L('emetteur')}`,`Eau chaude : ${L('ecs')}`,`Lieu : ${A.cp} ${A.ville}`,`Foyer : ${A.personnes} pers., ${A.revenuTxt||A.revenu}`,`Délai : ${L('delai')}`,``,`Rappel demandé pour ce projet le ${new Date().toLocaleDateString('fr-FR')}`,`Dossier ${R.score} · ${lead.canal}${src.utm_campaign?' · '+src.utm_campaign:''}`].join('\n');
+   const msg=[`Bonjour Éco Énergie 9, je viens de faire le test sur votre site.`,``,`Résultat : ${R.titre}`,`Nom : ${lead.prenom} ${lead.nom}`,`Téléphone : ${tel.replace(/(\d\d)(?=\d)/g,'$1 ')}`,`Me rappeler : ${lead.creneau.toLowerCase()}`,``,`Statut : ${L('statut')}`,`Logement : ${L('logement')}, ${L('age').toLowerCase()}`,`Chauffage : ${L('energie')}`,`Émetteurs : ${L('emetteur')}`,`Surface : ${L('surface')}`,`Lieu : ${A.cp} ${A.ville}`,`Foyer : ${A.personnes} pers., ${A.revenuTxt||A.revenu}`,`Délai : ${L('delai')}`,``,`Rappel demandé pour ce projet le ${new Date().toLocaleDateString('fr-FR')}`,`Dossier ${R.score} · ${lead.canal}${src.utm_campaign?' · '+src.utm_campaign:''}`].join('\n');
    const wa=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
    if(C.leadEndpoint){const bt=$('button[type=submit]',f);bt.disabled=true;bt.textContent='Envoi…';
     try{const r=await fetch(C.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({},C.leadExtra,lead,{message:msg})),signal:AbortSignal.timeout(9000)});if(!r.ok)throw 0;
