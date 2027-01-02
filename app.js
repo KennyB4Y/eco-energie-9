@@ -177,5 +177,10 @@ if('IntersectionObserver'in window){
  $$('.rise').forEach(e=>{const s=[...e.parentElement.children].filter(x=>x.classList.contains('rise'));e.style.setProperty('--i',Math.min(5,s.indexOf(e)));io.observe(e)});
  const dock=$('.dock');if(dock&&box)new IntersectionObserver(([e])=>dock.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(box);
 }else $$('.rise').forEach(e=>e.classList.add('on'));
+/* témoignages : gros bouton de lecture, une seule vidéo à la fois */
+const films=$$('.film video');
+films.forEach(v=>{v.controls=false;const b=document.createElement('button');b.type='button';b.className='play';b.setAttribute('aria-label','Lire : '+v.getAttribute('aria-label'));b.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i>';
+ b.onclick=()=>{b.remove();v.controls=true;v.play().catch(()=>{});v.focus()};v.after(b);
+ v.addEventListener('play',()=>{films.forEach(o=>o!==v&&o.pause());if(!v.dataset.vu){v.dataset.vu=1;track('temoignage',{video:v.getAttribute('src')})}})});
 $$('video[data-auto]').forEach(v=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){v.muted=true;v.play().catch(()=>{})}});
 })();
