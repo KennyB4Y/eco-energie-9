@@ -135,9 +135,9 @@ if(box){
   <form novalidate><p class="qt">${R.niveau==='non'?'Parlons-en quand même':'Faites vérifier ce résultat'}</p><p class="help">Nous reprenons vos réponses avec vous au téléphone, puis nous fixons une visite si le projet tient la route. L’étude et le devis sont gratuits.</p>
   <div class="two"><label class="field"><span>Prénom</span><input name="prenom" autocomplete="given-name" required></label><label class="field"><span>Nom</span><input name="nom" autocomplete="family-name" required></label></div>
   <label class="field"><span>Téléphone</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required></label>
-  <label class="field"><span>Quand vous rappeler ?</span><select name="creneau"><option>Dès que possible</option><option>Le matin</option><option>Entre midi et 14 h</option><option>L’après-midi</option><option>Après 18 h</option></select></label>
+  <label class="field"><span>Quand vous rappeler ?</span><select name="creneau"><option>Dès que possible</option><option>Le matin, 10 h à 13 h</option><option>L’après-midi, 14 h à 17 h</option><option>En fin de journée, 17 h à 20 h</option></select></label>
   <label class="hp" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
-  <label class="consent"><input type="checkbox" name="ok" required><span>Je demande à être rappelé par Éco Énergie 9 pour mon projet de pompe à chaleur. <a href="${C.base}confidentialite.html">Vos données</a></span></label>
+  <label class="consent"><input type="checkbox" name="ok" required><span>Je demande à être rappelé par Éco Énergie 9, sous 5 jours ouvrés, pour mon projet de pompe à chaleur. <a href="${C.base}confidentialite.html">Vos données</a></span></label>
   <p class="err" role="alert"></p><div class="sendrow"><button class="btn" type="submit">${C.leadEndpoint?'Recevoir mon étude gratuite':'Envoyer ma demande par WhatsApp'}</button><a class="btn quiet" href="tel:${C.telIntl}">Appeler le ${C.tel}</a></div></form>
   <div class="nav"><button type="button" class="back">Modifier mes réponses</button></div>`;
   b.append(d);$('.back',d).onclick=()=>go(0);
@@ -148,7 +148,7 @@ if(box){
    if(f.prenom.value.trim().length<2||f.nom.value.trim().length<2){er.textContent='Indiquez votre prénom et votre nom.';(f.prenom.value.trim().length<2?f.prenom:f.nom).focus();return}
    if(!/^0[1-9]\d{8}$/.test(tel)){er.textContent='Ce numéro semble incomplet : il faut 10 chiffres.';f.tel.focus();return}
    if(!f.ok.checked){er.textContent='Cochez la case pour que nous puissions vous rappeler.';f.ok.focus();return}
-   const lead={prenom:f.prenom.value.trim(),nom:f.nom.value.trim(),tel,creneau:f.creneau.value,resultat:R.titre,score:R.score,offre:R.offre,canal:canal(),provenance:src,page:location.pathname,date:new Date().toISOString(),consentement:'Je demande à être rappelé par Éco Énergie 9 pour mon projet de pompe à chaleur.',reponses:Object.assign({},A)};
+   const lead={prenom:f.prenom.value.trim(),nom:f.nom.value.trim(),tel,creneau:f.creneau.value,resultat:R.titre,score:R.score,offre:R.offre,canal:canal(),provenance:src,page:location.pathname,date:new Date().toISOString(),consentement:'Je demande à être rappelé par Éco Énergie 9, sous 5 jours ouvrés, pour mon projet de pompe à chaleur.',reponses:Object.assign({},A)};
    const L=k=>LAB[k+A[k]]||'';
    const msg=[`Bonjour Éco Énergie 9, je viens de faire le test sur votre site.`,``,`Résultat : ${R.titre}`,`Nom : ${lead.prenom} ${lead.nom}`,`Téléphone : ${tel.replace(/(\d\d)(?=\d)/g,'$1 ')}`,`Me rappeler : ${lead.creneau.toLowerCase()}`,``,`Statut : ${L('statut')}`,`Logement : ${L('logement')}, ${L('age').toLowerCase()}`,`Chauffage : ${L('energie')}`,`Émetteurs : ${L('emetteur')}`,`Surface : ${L('surface')}`,`Lieu : ${A.cp} ${A.ville}`,`Foyer : ${A.personnes} pers., ${A.revenuTxt||A.revenu}`,`Délai : ${L('delai')}`,``,`Rappel demandé pour ce projet le ${new Date().toLocaleDateString('fr-FR')}`,`Dossier ${R.score} · ${lead.canal}${src.utm_campaign?' · '+src.utm_campaign:''}`].join('\n');
    const wa=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
