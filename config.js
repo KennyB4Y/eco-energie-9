@@ -21,7 +21,11 @@ window.EE9={
 
   /* Règles : Coup de pouce Chauffage (ecologie.gouv.fr, barème du 11/12/2026),
      fiche BAR-TH-171, TVA 278-0 bis A du CGI, éco-PTZ (service-public F19905). */
+  /* Pilote : Île-de-France seulement. */
+  departements:['75','77','78','91','92','93','94','95'],
+  dansZone(cp){return this.departements.includes(String(cp||'').slice(0,2))},
   evaluer(a){
+    if(a.cp&&!this.dansZone(a.cp))return{niveau:'zone',score:'X',offre:'',aides:[],titre:'Nous n’intervenons pas encore chez vous',texte:'Éco Énergie 9 travaille en Île-de-France pour le moment. France Rénov’ vous oriente gratuitement vers un conseiller près de chez vous.'};
     const fossile=['fioul','gaz','charbon'].includes(a.energie), neuf=a.age==='-2', loc=a.statut==='locataire', pro=a.logement==='pro';
     const eau=a.emetteur==='radiateurs'||a.emetteur==='plancher', maison=a.logement==='maison';
     const bonus={bleu:'Votre tranche de revenus donne droit à la bonification « très modestes ».',jaune:'Votre tranche de revenus donne droit à la bonification « modestes ».',violet:'Votre tranche correspond aux revenus intermédiaires, mieux aidés depuis le 11 décembre 2026.',rose:'La prime existe aussi à votre niveau de revenus, avec une bonification plus simple.'}[a.revenu]||'';

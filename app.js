@@ -41,7 +41,7 @@ const Q=[
  {id:'surface',t:'Quelle surface chauffez-vous ?',h:'À peu près, cela suffit. La surface compte dans le calcul de la prime.',o:[['-70','Moins de 70 m²'],['70-100','De 70 à 100 m²'],['100-150','De 100 à 150 m²'],['150+','Plus de 150 m²']]},
  {id:'energie',t:'Avec quoi vous chauffez-vous aujourd’hui ?',tuiles:1,o:[['fioul','Chaudière au fioul'],['gaz','Chaudière au gaz'],['charbon','Chaudière au charbon'],['bois','Bois ou granulés'],['elec','Électrique'],['pac','Pompe à chaleur']]},
  {id:'emetteur',t:'Qu’est-ce qui chauffe vos pièces ?',h:'Les radiateurs à eau sont reliés à la chaudière par des tuyaux. La pompe à chaleur se branche sur ce même circuit.',o:[['radiateurs','Des radiateurs à eau'],['plancher','Un plancher chauffant à eau'],['convecteurs','Des convecteurs électriques'],['nsp','Je ne sais pas']]},
- {id:'lieu',t:'Où se trouve le logement ?',h:'Les plafonds de revenus ne sont pas les mêmes en Île-de-France et dans les autres régions.',k:'lieu'},
+ {id:'lieu',t:'Où se trouve le logement ?',h:'Nous intervenons dans toute l’Île-de-France.',k:'lieu'},
  {id:'revenu',t:'Quel est le revenu fiscal du foyer ?',h:'C’est le « revenu fiscal de référence », en première page de votre avis d’impôt. Il fixe le niveau de la prime. Votre réponse reste sur cet écran tant que vous ne demandez pas à être rappelé.',k:'revenu'},
  {id:'delai',t:'Quand aimeriez-vous faire les travaux ?',o:[['panne','Dès que possible, je suis en panne'],['3m','Dans les 3 mois'],['6m','Dans les 6 mois'],['info','Je me renseigne, rien ne presse']]}
 ];
@@ -61,7 +61,7 @@ const done=q=>q.k==='lieu'?!!(A.cp&&A.ville):!!A[q.id];
 
 const box=$('#tunnel');
 if(box){
- let cur=Math.max(0,Q.findIndex(q=>!done(q)));if(Q.every(done))cur=Q.length;
+ let cur=Math.max(0,Q.findIndex(q=>!done(q)));if(Q.every(done)||(A.ville&&!C.dansZone(A.cp)))cur=Q.length;
  let first=true,started=false;
  const go=n=>{cur=n;save();draw()};
  const next=()=>{track('etape_'+Q[cur].id);go(cur+1)};
@@ -105,9 +105,9 @@ if(box){
    catch(e){free=true;vl.hidden=true}
   }
   cp.oninput=()=>{cp.value=cp.value.replace(/\D/g,'');look()};cp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}};
-  function ok(){if(!/^\d{5}$/.test(cp.value)){er.textContent='Indiquez un code postal à 5 chiffres.';cp.focus();return}
+  function ok(){if(!f.isConnected)return;if(!/^\d{5}$/.test(cp.value)){er.textContent='Indiquez un code postal à 5 chiffres.';cp.focus();return}
    if(vl.hidden&&!free){look().then(()=>{if(!vl.hidden||free)ok()});return}
-   const old=idf();A.cp=cp.value;A.ville=free?'Commune à préciser':sel.value;if(old!==idf())delete A.revenu;next()}
+   const old=idf();A.cp=cp.value;A.ville=free?'Commune à préciser':sel.value;if(old!==idf())delete A.revenu;if(!C.dansZone(A.cp)){track('hors_zone');go(Q.length);return}next()}
   f.addEventListener('valider',ok);if(A.cp)look();
  }
  function revenu(f){
@@ -127,6 +127,7 @@ if(box){
 
  function result(b){
   const R=C.evaluer(A);A.score=R.score;save();track('resultat',{niveau:R.niveau});
+  if(R.niveau==='zone'){const z=document.createElement('div');z.className='q in';z.innerHTML=`<div class="verdict no"><h2>${nb(R.titre)}</h2><p>${nb(R.texte)}</p></div><div class="sendrow"><a class="btn" href="https://france-renov.gouv.fr/servicepublic" target="_blank" rel="noopener">Trouver un conseiller France Rénov’</a></div><div class="nav"><button type="button" class="back">Changer de code postal</button></div>`;b.append(z);$('.back',z).onclick=()=>{delete A.ville;go(Q.findIndex(q=>q.k==='lieu'))};return}
   const d=document.createElement('div');d.className='q in';
   d.innerHTML=`<div class="verdict ${R.niveau==='oui'?'':R.niveau==='etude'?'mid':'no'}"><h2>${nb(R.titre)}</h2><p>${nb(R.texte)}</p></div>
   <ul class="aids">${R.aides.map(a=>`<li>${ico[a[0]]}<span><b>${nb(a[1])}</b>${nb(a[2])}</span></li>`).join('')}</ul>
